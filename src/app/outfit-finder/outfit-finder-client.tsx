@@ -80,7 +80,7 @@ export default function OutfitFinderClient({
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           {selectedProduct && (
-            <div className="w-full aspect-video relative overflow-hidden rounded-lg mb-4">
+            <div className="w-full aspect-square relative overflow-hidden rounded-lg mb-4">
                <Image
                 src={selectedProduct.images[0]}
                 alt={selectedProduct.name}
