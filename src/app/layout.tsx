@@ -31,7 +31,8 @@ export default function RootLayout({
       >
         <StoreProvider>
           <div className="relative flex min-h-dvh flex-col bg-background">
-            {children}
+            <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22none%22%20stroke%3D%22rgb(200%20200%20200%20%2F%200.1)%22%3E%3Cpath%20d%3D%22M0%20.5H31.5V32%22%2F%3E%3C%2Fsvg%3E')] opacity-75"></div>
+            <div className="relative z-10">{children}</div>
           </div>
           <Toaster />
         </StoreProvider>
