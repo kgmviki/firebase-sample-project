@@ -40,7 +40,7 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
                   <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                    <Link href="#">Shop Now</Link>
+                    <Link href="/#men">Shop Now</Link>
                   </Button>
                 </div>
               </div>
@@ -83,41 +83,77 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="w-full py-12 md:py-24 bg-secondary/50">
+        <section id="men" className="w-full py-12 md:py-24 bg-secondary/50">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline text-center mb-10">
-              For Men
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {menProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
+              <div className="space-y-4">
+                  <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
+                    For Men
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {menProducts.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
+              </div>
+               <img
+                src="https://placehold.co/600x600.png"
+                width="600"
+                height="600"
+                alt="For Men"
+                data-ai-hint="indian men clothing"
+                className="mx-auto aspect-square overflow-hidden rounded-xl object-cover"
+              />
             </div>
           </div>
         </section>
 
         <section className="w-full py-12 md:py-24">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline text-center mb-10">
-              For Women
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {womenProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+             <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
+                <img
+                    src="https://placehold.co/600x600.png"
+                    width="600"
+                    height="600"
+                    alt="For Women"
+                    data-ai-hint="indian women clothing"
+                    className="mx-auto aspect-square overflow-hidden rounded-xl object-cover"
+                />
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline text-right">
+                        For Women
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        {womenProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                        ))}
+                    </div>
+                </div>
             </div>
           </div>
         </section>
         
         <section className="w-full py-12 md:py-24 bg-secondary/50">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline text-center mb-10">
-              For Kids
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {kidsProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12">
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
+                        For Kids
+                    </h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        {kidsProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                        ))}
+                    </div>
+                </div>
+                 <img
+                    src="https://placehold.co/600x600.png"
+                    width="600"
+                    height="600"
+                    alt="For Kids"
+                    data-ai-hint="indian kids clothing"
+                    className="mx-auto aspect-square overflow-hidden rounded-xl object-cover"
+                />
             </div>
           </div>
         </section>
