@@ -85,7 +85,7 @@ export default function OutfitFinderClient({
                 src={selectedProduct.images[0]}
                 alt={selectedProduct.name}
                 fill
-                className="object-contain"
+                className="object-cover"
               />
             </div>
           )}
