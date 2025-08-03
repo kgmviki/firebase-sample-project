@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/hooks/use-cart";
 import { useWishlist } from "@/hooks/use-wishlist";
@@ -42,7 +42,7 @@ export default function Header() {
   const totalWishlistItems = isMounted ? wishlistItems.length : 0;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-accent text-accent-foreground">
       <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
@@ -54,7 +54,7 @@ export default function Header() {
           <nav className="flex items-center space-x-6 text-sm font-medium">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost">Categories</Button>
+                <Button variant="ghost" className="hover:bg-accent/80">Categories</Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuLabel>Shop By</DropdownMenuLabel>
@@ -86,9 +86,9 @@ export default function Header() {
               <span className="sr-only">Toggle navigation menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="left">
-            <SheetHeader className="sr-only">
-              <SheetTitle>Navigation Menu</SheetTitle>
+          <SheetContent side="left" className="bg-accent text-accent-foreground">
+            <SheetHeader>
+              <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             </SheetHeader>
             <nav className="grid gap-6 text-lg font-medium mt-4">
               <Link
@@ -100,7 +100,7 @@ export default function Header() {
               </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="justify-start">Categories</Button>
+                  <Button variant="ghost" className="justify-start hover:bg-accent/80">Categories</Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
                    <DropdownMenuLabel>Shop By</DropdownMenuLabel>
@@ -126,13 +126,13 @@ export default function Header() {
               <Input
                 type="search"
                 placeholder="Search products..."
-                className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
+                className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px] bg-background text-foreground"
               />
             </div>
           </form>
           <div className="flex items-center gap-2">
              <Link href="/wishlist">
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className="relative hover:bg-accent/80">
                 <Heart className="h-5 w-5" />
                 {totalWishlistItems > 0 && (
                   <Badge variant="destructive" className="absolute -top-1 -right-2 h-5 w-5 p-0 justify-center text-xs">
@@ -143,7 +143,7 @@ export default function Header() {
               </Button>
             </Link>
             <Link href="/cart">
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className="relative hover:bg-accent/80">
                 <ShoppingCart className="h-5 w-5" />
                  {totalCartItems > 0 && (
                   <Badge variant="destructive" className="absolute -top-1 -right-2 h-5 w-5 p-0 justify-center text-xs">
@@ -155,7 +155,7 @@ export default function Header() {
             </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="hover:bg-accent/80">
                   <User className="h-5 w-5" />
                   <span className="sr-only">My Account</span>
                 </Button>
