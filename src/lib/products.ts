@@ -6,7 +6,7 @@ export const products: Product[] = [
     name: "Kanjeevaram Silk Saree",
     description: "A traditional handwoven Kanjeevaram silk saree with intricate zari work, perfect for weddings and festive occasions.",
     price: 250.0,
-    images: ["https://placehold.co/600x600.png", "https://placehold.co/600x600.png"],
+    images: ["/images/kanjeevaram-silk-saree.jpg", "https://placehold.co/600x600.png"],
     category: "Women",
     sizes: ["One Size"],
     rating: 4.8,

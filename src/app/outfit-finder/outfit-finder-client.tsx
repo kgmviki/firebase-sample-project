@@ -21,6 +21,7 @@ import { generateOutfits } from "./actions";
 import ProductCard from "@/components/product-card";
 import { Loader2 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import Image from "next/image";
 
 export default function OutfitFinderClient({
   allProducts,
@@ -32,12 +33,13 @@ export default function OutfitFinderClient({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const selectedProduct = allProducts.find((p) => p.id === selectedProductId);
+
   const handleSubmit = async () => {
     if (!selectedProductId) {
       setError("Please select a clothing item first.");
       return;
     }
-    const selectedProduct = allProducts.find((p) => p.id === selectedProductId);
     if (!selectedProduct) {
       setError("Selected product not found.");
       return;
@@ -76,7 +78,17 @@ export default function OutfitFinderClient({
             Choose an item to get started.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col gap-4">
+          {selectedProduct && (
+            <div className="w-full aspect-video relative overflow-hidden rounded-lg mb-4">
+               <Image
+                src={selectedProduct.images[0]}
+                alt={selectedProduct.name}
+                fill
+                className="object-contain"
+              />
+            </div>
+          )}
           <div className="flex flex-col sm:flex-row gap-4">
             <Select onValueChange={setSelectedProductId} value={selectedProductId}>
               <SelectTrigger className="flex-1">
