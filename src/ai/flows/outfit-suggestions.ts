@@ -40,20 +40,34 @@ const prompt = ai.definePrompt({
   name: 'outfitSuggestionsPrompt',
   input: {schema: OutfitSuggestionsInputSchema},
   output: {schema: OutfitSuggestionsOutputSchema},
-  prompt: `You are a personal stylist helping users find complementary clothing items.
+  prompt: `You are a personal stylist helping users find complementary outfits.
 
-  The user has selected the following item:
-  Description: {{{clothingItemDescription}}}
+The user has selected the following item:
+Description: {{clothingItemDescription}}
 
-  Given the following available items:
-  {{#each availableItems}}
-  - Name: {{this.name}}, Description: {{this.description}} {{media url=this.imageUrl}}
-  {{/each}}
+Given the following available items:
+{{#each availableItems}}
+- Name: {{this.name}}, Description: {{this.description}}
+{{/each}}
 
-  Suggest a list of clothing items that would create a complete outfit with the user's selected item. Only suggest available items.
-  Return the suggestions in JSON format.
-  Ensure the image urls are preserved in the output.
-  `,
+Suggest a list of clothing items that would create a complete outfit.
+For each item, include:
+- Name
+- Description
+- An image URL (generate a placeholder or representative image URL using the item's description)
+
+Return the suggestions in JSON format:
+[
+  {
+    "name": "Denim Jacket",
+    "description": "A casual denim jacket that pairs well with dresses.",
+    "imageUrl": "https://source.unsplash.com/featured/?denim,jacket"
+  },
+  ...
+]
+
+Ensure the image URLs are meaningful and based on the item descriptions.
+`,
 });
 
 const outfitSuggestionsFlow = ai.defineFlow(
